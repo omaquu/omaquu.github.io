@@ -11,11 +11,11 @@
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="studio.css?v=feather3"><link rel="preload" as="font" href="assets/display.ttf" crossorigin>
+<link rel="stylesheet" href="studio.css?v=demos1"><link rel="preload" as="font" href="assets/display.ttf" crossorigin>
 </head>
 <body>
 <header class="bar"><a class="brand" href="#games"><img src="assets/studio.png" alt="Glory Whole Games"></a>
-<nav><a href="#games" data-i18n="games">Pelit</a><a href="#upcoming" data-i18n="soon">Tulossa</a><a href="#tools">Tools</a><a href="#community" data-i18n="social">Yhteisö</a></nav>
+<nav><a href="#games" data-i18n="games">Pelit</a><a href="#demos" data-i18n="demo_nav">Demot</a><a href="#upcoming" data-i18n="soon">Tulossa</a><a href="#tools">Tools</a><a href="#community" data-i18n="social">Yhteisö</a></nav>
       <div class="lang-switch" role="group" aria-label="Language selector">
         <button class="lang-btn active" id="btn-fi" onclick="setLanguage('fi')" aria-pressed="true">
           FI
@@ -141,7 +141,28 @@
 </aside>
 <div class="gallery"><button id="autoplay" aria-label="Tauko / Pause"></button><span id="caption"></span><div><button id="prev" aria-label="Edellinen / Previous">←</button><button id="next" aria-label="Seuraava / Next">→</button></div></div></section>
 <dialog><button id="close" aria-label="Sulje / Close">×</button><video controls playsinline preload="none" src="assets/intro.mp4"></video></dialog>
-<div class="container"><section id="upcoming" aria-labelledby="soon-title" aria-roledescription="carousel">
+<div class="container">
+<section id="demos" aria-labelledby="demo-title">
+  <div class="section-headline"><h2 id="demo-title" class="section-label" data-i18n="demo_heading">Pelidemot</h2></div>
+  <p class="demo-lead" data-i18n="demo_lead">Kokeile studion pelattavia prototyyppejä. Ne eivät ole valmiita julkaisuja.</p>
+  <div class="demo-grid">
+    <a class="demo-card" href="https://omaquu.github.io/Gumhoe/" aria-labelledby="gumhoe-title gumhoe-link">
+      <img src="assets/gumhoe-demo.webp" alt="" loading="lazy" width="880" height="495">
+      <div class="demo-info"><span class="demo-badge">Demo</span><h3 id="gumhoe-title">Gumhoe</h3>
+        <p data-i18n="demo_gum">Kiipeä öisen kaupungin katoille, kimpoa seinistä ja nappaa saalis.</p>
+        <span class="demo-action" id="gumhoe-link" data-i18n="demo_play">Pelaa demoa</span>
+      </div>
+    </a>
+    <a class="demo-card" href="https://omaquu.github.io/creamspies/" aria-labelledby="cream-title cream-link">
+      <img src="assets/cream-spies-demo.webp" alt="" loading="lazy" width="880" height="495">
+      <div class="demo-info"><span class="demo-badge">Demo</span><h3 id="cream-title">Cream Spies</h3>
+        <p data-i18n="demo_cream">Hiivi kissavakoojana hämärille kujille ja suunnittele oma keikkasi.</p>
+        <span class="demo-action" id="cream-link" data-i18n="demo_play">Pelaa demoa</span>
+      </div>
+    </a>
+  </div>
+</section>
+<section id="upcoming" aria-labelledby="soon-title" aria-roledescription="carousel">
   <div class="section-headline">
     <h2 class="section-label" id="soon-title" data-i18n="sec_games_title">Tulevat pelit</h2>
     <div class="chooser">
@@ -391,7 +412,7 @@
     // 1. Dual Language Dictionary (FI / EN)
     const i18nData = {
       fi: {
- soon:'Tulossa', games:'Pelit', social:'Yhteisö', released:'Julkaistu nyt', pitch:'Ponnista oikealla hetkellä, löydä lentoasento ja vie Suomi maailmancupin voittoon.', play:'Pelaa selaimessa', intro:'Katso studiointro',
+ demo_nav:'Demot', demo_heading:'Pelidemot', demo_lead:'Kokeile studion pelattavia prototyyppejä. Ne eivät ole valmiita julkaisuja.', demo_gum:'Kiipeä öisen kaupungin katoille, kimpoa seinistä ja nappaa saalis.', demo_cream:'Hiivi kissavakoojana hämärille kujille ja suunnittele oma keikkasi.', demo_play:'Pelaa demoa', soon:'Tulossa', games:'Pelit', social:'Yhteisö', released:'Julkaistu nyt', pitch:'Ponnista oikealla hetkellä, löydä lentoasento ja vie Suomi maailmancupin voittoon.', play:'Pelaa selaimessa', intro:'Katso studiointro',
         page_title: "Glory Whole Games — Omaquu",
         meta_desc: "Glory Whole Games — Kumpukuume, tulevat pelit (ILMAVEIVI, Mindflower) ja sovellukset (EQCoach, GamerGamma, Aitohinta).",
         hero_subtitle: "Seuraa pelien kehitystä striimeissä tai tule juttelemaan Discordiin.",
@@ -416,7 +437,7 @@
         footer_text: "© 2026 Omaquu. Hosted on GitHub Pages."
       },
       en: {
- soon:'Coming soon', games:'Games', social:'Community', released:'Out now', pitch:'Time your takeoff, find your flight position and lead Finland to World Cup glory.', play:'Play in browser', intro:'Studio intro',
+ demo_nav:'Demos', demo_heading:'Playable demos', demo_lead:'Try the studio’s playable prototypes. These are not finished releases.', demo_gum:'Climb across rooftops, bounce off walls and grab the loot.', demo_cream:'Sneak through shadowy streets as a feline spy and plan your own heist.', demo_play:'Play demo', soon:'Coming soon', games:'Games', social:'Community', released:'Out now', pitch:'Time your takeoff, find your flight position and lead Finland to World Cup glory.', play:'Play in browser', intro:'Studio intro',
         page_title: "Glory Whole Games — Omaquu",
         meta_desc: "Glory Whole Games — Kumpukuume, upcoming games (ILMAVEIVI, Mindflower) and utilities (EQCoach, GamerGamma, Aitohinta).",
         hero_subtitle: "Watch the games take shape on stream or join us on Discord.",
