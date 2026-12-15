@@ -16,11 +16,25 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 /* The game extends behind the creator links instead of ending at a panel edge. */
 .feature{isolation:isolate;position:relative;display:flex;align-items:center;justify-content:space-between;min-height:clamp(570px,43vw,740px);padding:36px var(--edge) 62px;background:var(--black)}
 .scenery,.scenery::after,.backdrop{position:absolute;inset:0;overflow:hidden;width:100%;height:100%}
-.scenery{z-index:-1;max-width:1990px;margin:auto}
-.backdrop{width:77%;object-fit:cover;object-position:100% center;opacity:0;transition:opacity 1.15s ease;transform:scale(1.02)}
+/* Keep the grain still while the slides move. Both edges reach the page color
+   inside the image box. The short mask also covers loading and rounding gaps. */
+.scenery{
+  --pct:77; --photo:calc(var(--pct) * 1%); --tail:33%; --floor:45%;
+  --shade:linear-gradient(90deg,#050b15e8,#061021ab 22%,transparent 48%);
+  --side:url(assets/fade-right.png);
+  --guard:linear-gradient(to right,#000 calc(var(--photo) - 5%),transparent var(--photo));
+  z-index:-1;max-width:1990px;margin:auto;
+  -webkit-mask-image:var(--guard);mask-image:var(--guard)
+}
+.backdrop{width:var(--photo);object-fit:cover;object-position:100% center;opacity:0;transition:opacity 1.15s ease;transform:scale(1.02)}
 .backdrop.on{opacity:1;animation:glide 14s ease-in-out alternate infinite}
 @keyframes glide{from{transform:scale(1.02)}to{transform:scale(1.095) translateX(-1%)}}
-.scenery::after{content:'';background:linear-gradient(90deg,#050b15e8,#061021ab 22%,transparent 48%,transparent 61%,#090a0dc7 74%,var(--black) 82%),linear-gradient(0deg,var(--black),transparent 40%)}
+.scenery::after{
+  content:'';width:var(--photo);
+  background:url(assets/fade-bottom.png) left bottom / 149px var(--floor) repeat-x,
+             var(--side) right top / var(--tail) 137px repeat-y,
+             var(--shade) left top / calc(10000% / var(--pct)) 100% no-repeat
+}
 .pitch{text-align:left;max-width:43%}
 .label{gap:10px;font-size:15px;letter-spacing:-.01em;font-weight:600;color:white}
 .label i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 15px #fbb83a77}
@@ -72,12 +86,18 @@ h1 span{display:block;color:var(--gold)}
 dialog{margin:auto;padding:0;background:#090c10;color:#fff;width:min(940px,94vw);border:0;border-radius:20px}dialog::backdrop{background:#030608df;backdrop-filter:blur(14px)}video{width:100%;max-height:80vh;display:block}#close{position:absolute;right:8px;top:8px;font-size:30px;width:44px;height:44px;background:#111b;border-radius:50%;z-index:1}
 .card-header-bar{flex-wrap:wrap}
 @media(min-width:1050px){#tools .col-6{grid-column:span 4}}
-@media(min-width:1990px){.scenery{mask-image:linear-gradient(90deg,transparent,#000 20%)}}
-@media(max-width:1100px){.backdrop{width:74%;object-position:100% center}.scenery::after{background:linear-gradient(90deg,#070e20db,transparent 44%,#090a0d1a 56%,#090a0d 80%),linear-gradient(0deg,var(--black),transparent 75%)}.actions{gap:12px}.play{padding:13px 17px}.pitch p{max-width:290px}.feature{padding-right:2vw}.copy span{max-width:33vw}.hero-desc{font-size:14px}}
-@media(max-width:850px){.section-tagline{display:none}.pitch{max-width:52%}.pitch p{max-width:260px}.actions{font-size:14px}.backdrop{width:72%;object-position:100% center}.scenery::after{background:linear-gradient(90deg,#070e2099,transparent 44%,#090a0d 77%),linear-gradient(0deg,var(--black),transparent 90%)}.covers{height:320px}.copy small{font-size:12px}}
+@media(min-width:1990px){.scenery{--guard:linear-gradient(90deg,transparent,#000 20%,#000 72%,transparent 77%)}}
+@media(max-width:1100px){.scenery{--pct:74;--tail:34%;--floor:70%;--shade:linear-gradient(90deg,#070e20db,transparent 44%)}.actions{gap:12px}.play{padding:13px 17px}.pitch p{max-width:290px}.feature{padding-right:2vw}.copy span{max-width:33vw}.hero-desc{font-size:14px}}
+@media(max-width:850px){.section-tagline{display:none}.pitch{max-width:52%}.pitch p{max-width:260px}.actions{font-size:14px}.scenery{--pct:72;--tail:39%;--floor:80%;--shade:linear-gradient(90deg,#070e2099,transparent 44%)}.covers{height:320px}.copy small{font-size:12px}}
 @media(max-width:700px){
  html{scroll-padding-top:64px}.bar{height:62px;padding:0 4vw}.brand img{width:54px}.bar nav{gap:3vw;font-size:12px}.bar .lang-btn{padding:6px;font-size:11px}.bar .lang-switch{gap:0}.bar nav a:last-child{display:none}
- .feature{min-height:0;display:grid;padding:0 0 70px}.scenery{margin:0;height:calc(66vw + 178px)}.backdrop{width:100%;height:100%;object-position:89% center}.scenery::after{background:linear-gradient(180deg,#040911de,transparent 34%,transparent 40%,var(--black) 98%),linear-gradient(90deg,#02071366,transparent 65%)}
+ .feature{min-height:0;display:grid;padding:0 0 70px}
+ .scenery{
+   margin:0;height:calc(66vw + 178px);--pct:100;--side:none;--floor:65%;
+   --guard:linear-gradient(to bottom,#000 91%,transparent 100%);
+   --shade:linear-gradient(180deg,#040911de,transparent 34%),linear-gradient(90deg,#02071366,transparent 65%)
+ }
+ .backdrop{object-position:89% center}
  #community{grid-row:1;width:auto;justify-self:end;padding:12px 4vw 0;display:grid;grid-template-columns:repeat(10,34px);gap:5px;align-items:center}.pedestal-stage,.hero-actions{display:contents}.creator-logo-container,.orbit-ring,.hero-desc,.hero-heading,.hero-actions .hero-btn:last-child{display:none}
  .orbit-social-btn{position:relative;top:auto;left:auto;transform:none;width:34px;height:34px;background:#10172295}.orbit-social-btn:hover{transform:scale(1.04)}.orbit-social-btn:after{display:none}.orbit-social-btn svg{width:16px;height:16px}.hero-actions .hero-btn{width:34px;height:34px;font-size:0;padding:0;justify-content:center;gap:0;background:#10172295}
  .pitch{padding:calc(51vw - 38px) 6vw 0;max-width:none}.pitch p{max-width:355px}.label{font-size:13px;text-shadow:0 1px 3px #000}h1{font-size:clamp(76px,18vw,108px);margin:14px 0 19px}.gallery{bottom:7px;left:6vw;right:6vw;gap:10px;font-size:12px}.gallery div{margin-left:auto}.actions{font-size:14px;gap:8px 18px;margin-top:18px}.play{gap:8px;padding:14px}.container section{padding:40px 0 0}.section-headline{margin-bottom:18px;flex-direction:row;justify-content:space-between;align-items:center}.chooser{gap:6px}.chooser button{width:36px;height:36px}.section-label{font-size:clamp(26px,7vw,36px)}#position{display:none}
