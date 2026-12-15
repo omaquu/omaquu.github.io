@@ -11,11 +11,11 @@
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="studio.css"><link rel="preload" as="font" href="assets/display.ttf" crossorigin>
+<link rel="stylesheet" href="studio.css?v=gallery2"><link rel="preload" as="font" href="assets/display.ttf" crossorigin>
 </head>
 <body>
 <header class="bar"><a class="brand" href="#games"><img src="assets/studio.png" alt="Glory Whole Games"></a>
-<nav><a href="#games" data-i18n="games">Pelit</a><a href="#tools">Tools</a><a href="#community" data-i18n="social">Yhteisö</a></nav>
+<nav><a href="#games" data-i18n="games">Pelit</a><a href="#upcoming" data-i18n="soon">Tulossa</a><a href="#tools">Tools</a><a href="#community" data-i18n="social">Yhteisö</a></nav>
       <div class="lang-switch" role="group" aria-label="Language selector">
         <button class="lang-btn active" id="btn-fi" onclick="setLanguage('fi')" aria-pressed="true">
           FI
@@ -26,120 +26,142 @@
       </div>
 </header>
 <main><section id="games" class="feature">
-<img class="backdrop" src="assets/flight.webp" fetchpriority="high" alt="">
+<div class="scenery" aria-hidden="true">
+  <img class="backdrop on" src="assets/flight.webp" fetchpriority="high" alt="">
+  <img class="backdrop" src="assets/air.webp" alt="">
+  <img class="backdrop" src="assets/ceremony14.webp" alt="">
+</div>
 <div class="pitch"><div class="label"><i></i><span data-i18n="released">Julkaistu nyt</span></div>
 <h1>Kumpu<span>kuume</span></h1>
 <p data-i18n="pitch">Ponnista oikealla hetkellä, löydä lentoasento ja vie Suomi maailmancupin voittoon.</p>
 <div class="actions"><a class="play" href="https://omaquu.github.io/kumpukuume/"><b>▶</b> <span data-i18n="play">Pelaa selaimessa</span></a><button id="watch"><span data-i18n="intro">Katso studiointro</span> ↗</button></div></div>
-<div class="gallery"><span id="caption" aria-live="polite"></span><div><button id="prev" aria-label="Edellinen / Previous">←</button><button id="next" aria-label="Seuraava / Next">→</button></div></div></section>
-<dialog><button id="close" aria-label="Sulje / Close">×</button><video controls playsinline preload="none" src="assets/intro.mp4"></video></dialog>
-<div class="container"><section id="upcoming">
-      <div class="section-headline">
-        <h2 class="section-label">
-          <svg class="section-label-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
-            <rect x="2" y="6" width="20" height="12" rx="4"></rect>
-            <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"></path>
+<aside id="community" class="hero" aria-label="Omaquu">      <div class="pedestal-stage">
+        <div class="orbit-ring"></div>
+        <div class="holo-ring-outer"></div>
+        <div class="holo-ring-inner"></div>
+        <div class="pedestal-base"></div>
+
+        <!-- Central Logo -->
+        <div class="creator-logo-container">
+          <img
+            src="logo.png"
+            alt="Omaquu Logo"
+            class="creator-logo-img"
+            onerror="this.onerror=null; this.src='https://static-cdn.jtvnw.net/jtv_user_pictures/62287f97-d8af-4736-b530-3300fd0ec218-profile_image-70x70.png';"
+          >
+        </div>
+
+        <!-- Orbital Social Satellite Buttons (Links from omaquu.com) -->
+        <!-- 1. YouTube (Top 12 o'clock) -->
+        <a href="https://www.youtube.com/@omaquu" target="_blank" rel="noopener noreferrer" class="orbit-social-btn pos-yt orbit-youtube" data-label="YouTube" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
           </svg>
-          <span data-i18n="sec_games_title">Tulevat pelit</span>
-        </h2>
-        <span class="section-tagline" data-i18n="sec_games_count">Kehitteillä / 02</span>
-      </div>
+        </a>
 
-      <div class="bento-grid">
+        <!-- 2. Twitch (Top-Right) -->
+        <a href="https://www.twitch.tv/omaquu" target="_blank" rel="noopener noreferrer" class="orbit-social-btn pos-twitch orbit-twitch" data-label="Twitch" aria-label="Twitch">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/>
+          </svg>
+        </a>
 
-        <!-- Game 1: Tin & Sand -->
-        <div class="bento-card col-6" data-tilt>
-          <div class="card-glare"></div>
+        <!-- 3. Kick (Right) -->
+        <a href="https://kick.com/omaquu" target="_blank" rel="noopener noreferrer" class="orbit-social-btn pos-kick orbit-kick" data-label="Kick" aria-label="Kick">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M3 2h5.5v6H12V5h5.5v3h-3v3h3v3h3v5H12v-3H8.5v6H3V2z"/>
+          </svg>
+        </a>
 
-          <!-- Visual Chamber: Tactical Radar & Diorama Screen -->
-          <div class="card-visual-chamber visual-tin">
-            <div class="tactical-grid-screen">
-              <div class="radar-sweep"></div>
-              <div class="tactical-marker m-1"></div>
-              <div class="tactical-marker m-2"></div>
-              <div class="tactical-marker m-3"></div>
-            </div>
-          </div>
+        <!-- 4. Discord (Lower-Right) -->
+        <a href="https://discord.gg/A2MtYsd" target="_blank" rel="noopener noreferrer" class="orbit-social-btn pos-discord orbit-discord" data-label="Discord" aria-label="Discord">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+        </a>
 
-          <div class="card-header-bar">
-            <h3 class="card-title">Tin &amp; Sand</h3>
-            <span class="badge-tag badge-amber" data-i18n="badge_upcoming">Tulossa</span>
-          </div>
+        <!-- 5. TikTok (Bottom-Right) -->
+        <a href="https://www.tiktok.com/@omaquu" target="_blank" rel="noopener noreferrer" class="orbit-social-btn pos-tiktok orbit-tiktok" data-label="TikTok" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+          </svg>
+        </a>
 
-          <p class="card-text" data-i18n="game_tin_desc">
-            Diorama-tyylinen toisen maailmansodan (WW2) autobattler -strategiapeli. Rakenna miniatyyriarmeijasi, suunnittele taktinen sijoittelu ja hallitse elävää pienoismallitaistelukenttää.
-          </p>
+        <!-- 6. X / Twitter (Bottom-Left) -->
+        <a href="https://x.com/omaquutv" target="_blank" rel="noopener noreferrer" class="orbit-social-btn pos-x orbit-x" data-label="X (Twitter)" aria-label="X">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
 
-          <div class="card-tags">
-            <span class="mini-tag">WW2</span>
-            <span class="mini-tag">Autobattler</span>
-            <span class="mini-tag" data-i18n="tag_strategy">Strategia</span>
-            <span class="mini-tag">Diorama</span>
-            <span class="mini-tag">Tactics</span>
-          </div>
+        <!-- 7. Instagram (Lower-Left) -->
+        <a href="https://www.instagram.com/omaquu" target="_blank" rel="noopener noreferrer" class="orbit-social-btn pos-instagram orbit-instagram" data-label="Instagram" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
 
-          <div class="card-action-link action-amber" style="cursor: default;">
-            <span data-i18n="badge_in_dev">Kehitteillä</span>
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
-              <circle cx="12" cy="12" r="9"></circle>
-              <polyline points="12 7 12 12 15 15"></polyline>
-            </svg>
-          </div>
-        </div>
+        <!-- 8. Snapchat (Left) -->
+        <a href="https://www.snapchat.com/add/omaquu" target="_blank" rel="noopener noreferrer" class="orbit-social-btn pos-snapchat orbit-snapchat" data-label="Snapchat" aria-label="Snapchat">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12.003 2c-3.606 0-5.834 2.658-5.834 5.378 0 1.139.388 2.219.789 3.018.172.342.348.636.348.917 0 .195-.125.394-.356.536-.786.48-1.796.884-2.68 1.455-.453.294-.789.703-.789 1.258 0 .61.443 1.054 1.082 1.287.896.326 2.054.436 3.111.492.235.012.392.179.37.409-.077.805-.339 1.341-1.229 1.636-.583.193-.93.582-.93 1.057 0 .807.971 1.306 2.378 1.306.772 0 1.547-.156 2.232-.397.643-.227 1.21-.309 1.478-.309.266 0 .835.082 1.478.309.685.241 1.46.397 2.232.397 1.407 0 2.378-.499 2.378-1.306 0-.475-.347-.864-.93-1.057-.89-.295-1.152-.831-1.229-1.636-.022-.23.135-.397.37-.409 1.057-.056 2.215-.166 3.111-.492.639-.233 1.082-.677 1.082-1.287 0-.555-.336-.964-.789-1.258-.884-.571-1.894-.975-2.68-1.455-.231-.142-.356-.341-.356-.536 0-.281.176-.575.348-.917.401-.799.789-1.879.789-3.018C17.837 4.658 15.609 2 12.003 2z"/>
+          </svg>
+        </a>
 
-        <!-- Game 2: Mindflower -->
-        <div class="bento-card col-6" data-tilt>
-          <div class="card-glare"></div>
-
-          <!-- Visual Chamber: Steampunk Gears & Arcane Crystal -->
-          <div class="card-visual-chamber visual-mindflower">
-            <div class="clockwork-stage">
-              <!-- Cog Large SVG -->
-              <svg class="gear-large" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <circle cx="12" cy="12" r="3"></circle>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-              </svg>
-              <!-- Cog Small SVG -->
-              <svg class="gear-small" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-                <circle cx="12" cy="12" r="3"></circle>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-              </svg>
-              <!-- Arcane Core -->
-              <div class="arcane-crystal">
-                <svg width="18" height="18" fill="#fff" viewBox="0 0 24 24">
-                  <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <div class="card-header-bar">
-            <h3 class="card-title">Mindflower</h3>
-            <span class="badge-tag badge-violet" data-i18n="badge_upcoming">Tulossa</span>
-          </div>
-
-          <p class="card-text" data-i18n="game_mind_desc">
-            Diablo-henkinen nopeatempoinen toimintaroolipeli (ARPG) steampunk-maailmassa. Murskaa mekanisoituja hirviöitä, kehitä uniikkeja taitopuita ja kerää legendaarista varustusta.
-          </p>
-
-          <div class="card-tags">
-            <span class="mini-tag">ARPG</span>
-            <span class="mini-tag">Steampunk</span>
-            <span class="mini-tag">Hack &amp; Slash</span>
-            <span class="mini-tag">Dark Fantasy</span>
-            <span class="mini-tag">Loot</span>
-          </div>
-
-          <div class="card-action-link action-violet" style="cursor: default;">
-            <span data-i18n="badge_in_dev">Kehitteillä</span>
-            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
-              <circle cx="12" cy="12" r="9"></circle>
-              <polyline points="12 7 12 12 15 15"></polyline>
-            </svg>
-          </div>
-        </div>
+        <!-- 9. Ko-fi (Upper-Left) -->
+        <a href="https://ko-fi.com/omaquu" target="_blank" rel="noopener noreferrer" class="orbit-social-btn pos-kofi orbit-kofi" data-label="Ko-fi" aria-label="Ko-fi">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.022 5.021s-.363.633-1.018.633c-.655 0-.968-.633-.968-.633l-2.73-3.696c-.459-.622-.293-1.693.428-2.039.721-.347 1.764-.09 2.222.533.458-.623 1.501-.88 2.222-.533.721.346.887 1.417.428 2.039l-2.584 3.696zm7.25-1.956c-.347 1.71-1.802 2.091-3.13 2.128l-.053-5.267s1.867-.058 2.51.62c.643.678.93 1.258.673 2.519z"/>
+          </svg>
+        </a>
 
       </div>
+
+      <h2 id="creator-name" class="hero-heading">Omaquu</h2>      <p class="hero-desc" data-i18n="hero_subtitle">
+        Seuraa pelien kehitystä striimeissä tai tule juttelemaan Discordiin.
+      </p>
+
+      <div class="hero-actions">
+        <a href="https://github.com/omaquu" target="_blank" rel="noopener noreferrer" class="hero-btn" aria-label="GitHub">
+          <!-- GitHub icon -->
+          <svg fill="currentColor" viewBox="0 0 24 24">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+          </svg>
+          GitHub
+        </a>
+
+        <a href="https://discord.gg/A2MtYsd" target="_blank" rel="noopener noreferrer" class="hero-btn">
+          <!-- Discord icon -->
+          <svg fill="currentColor" viewBox="0 0 24 24">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+          Discord
+        </a>
+      </div>
+</aside>
+<div class="gallery"><button id="autoplay" aria-label="Tauko / Pause"></button><span id="caption"></span><div><button id="prev" aria-label="Edellinen / Previous">←</button><button id="next" aria-label="Seuraava / Next">→</button></div></div></section>
+<dialog><button id="close" aria-label="Sulje / Close">×</button><video controls playsinline preload="none" src="assets/intro.mp4"></video></dialog>
+<div class="container"><section id="upcoming" aria-labelledby="soon-title" aria-roledescription="carousel">
+  <div class="section-headline">
+    <h2 class="section-label" id="soon-title" data-i18n="sec_games_title">Tulevat pelit</h2>
+    <div class="chooser">
+      <span id="position" aria-live="polite"></span>
+      <button id="back" aria-label="Edellinen peli / Previous game">‹</button>
+      <button id="forward" aria-label="Seuraava peli / Next game">›</button>
+    </div>
+  </div>
+  <div class="covers">
+    <button class="cover selected" aria-pressed="true" aria-label="ILMAVEIVI">
+      <img src="assets/ilmaveivi.webp" alt="">
+      <span class="copy"><small data-i18n="hockey">Jääkiekko</small><strong>ILMAVEIVI</strong>
+      <span data-i18n="ice">Johda vastahyökkäystä tai rakenna oma pelaajaurasi.</span></span>
+    </button>
+    <button class="cover" aria-pressed="false" aria-label="Mindflower">
+      <img src="assets/mindflower.webp" alt="">
+      <span class="copy"><small data-i18n="rpg">Toimintaroolipeli</small><strong>Mindflower</strong>
+      <span data-i18n="bloom">Jahtaa mekaanisia hirviöitä ja kehitä sankariasi höyrykoneiden maailmassa.</span></span>
+    </button>
+  </div>
 </section><section id="tools">      <div class="section-headline">
         <h2 class="section-label">
           <svg class="section-label-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
@@ -353,115 +375,6 @@
         </div>
 
       </div>
-</section><section id="community" class="hero">      <div class="pedestal-stage">
-        <div class="orbit-ring"></div>
-        <div class="holo-ring-outer"></div>
-        <div class="holo-ring-inner"></div>
-        <div class="pedestal-base"></div>
-
-        <!-- Central Logo -->
-        <div class="creator-logo-container">
-          <img
-            src="logo.png"
-            alt="Omaquu Logo"
-            class="creator-logo-img"
-            onerror="this.onerror=null; this.src='https://static-cdn.jtvnw.net/jtv_user_pictures/62287f97-d8af-4736-b530-3300fd0ec218-profile_image-70x70.png';"
-          >
-        </div>
-
-        <!-- Orbital Social Satellite Buttons (Links from omaquu.com) -->
-        <!-- 1. YouTube (Top 12 o'clock) -->
-        <a href="https://www.youtube.com/@omaquu" target="_blank" rel="noopener noreferrer" class="orbit-social-btn pos-yt orbit-youtube" data-label="YouTube" aria-label="YouTube">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-          </svg>
-        </a>
-
-        <!-- 2. Twitch (Top-Right) -->
-        <a href="https://www.twitch.tv/omaquu" target="_blank" rel="noopener noreferrer" class="orbit-social-btn pos-twitch orbit-twitch" data-label="Twitch" aria-label="Twitch">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M11.571 4.714h1.715v5.143H11.57zm4.715 0H18v5.143h-1.714zM6 0L1.714 4.286v15.428h5.143V24l4.286-4.286h3.428L22.286 12V0zm14.571 11.143l-3.428 3.428h-3.429l-3 3v-3H6.857V1.714h13.714z"/>
-          </svg>
-        </a>
-
-        <!-- 3. Kick (Right) -->
-        <a href="https://kick.com/omaquu" target="_blank" rel="noopener noreferrer" class="orbit-social-btn pos-kick orbit-kick" data-label="Kick" aria-label="Kick">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M3 2h5.5v6H12V5h5.5v3h-3v3h3v3h3v5H12v-3H8.5v6H3V2z"/>
-          </svg>
-        </a>
-
-        <!-- 4. Discord (Lower-Right) -->
-        <a href="https://discord.gg/A2MtYsd" target="_blank" rel="noopener noreferrer" class="orbit-social-btn pos-discord orbit-discord" data-label="Discord" aria-label="Discord">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-          </svg>
-        </a>
-
-        <!-- 5. TikTok (Bottom-Right) -->
-        <a href="https://www.tiktok.com/@omaquu" target="_blank" rel="noopener noreferrer" class="orbit-social-btn pos-tiktok orbit-tiktok" data-label="TikTok" aria-label="TikTok">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.24 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
-          </svg>
-        </a>
-
-        <!-- 6. X / Twitter (Bottom-Left) -->
-        <a href="https://x.com/omaquutv" target="_blank" rel="noopener noreferrer" class="orbit-social-btn pos-x orbit-x" data-label="X (Twitter)" aria-label="X">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-          </svg>
-        </a>
-
-        <!-- 7. Instagram (Lower-Left) -->
-        <a href="https://www.instagram.com/omaquu" target="_blank" rel="noopener noreferrer" class="orbit-social-btn pos-instagram orbit-instagram" data-label="Instagram" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-          </svg>
-        </a>
-
-        <!-- 8. Snapchat (Left) -->
-        <a href="https://www.snapchat.com/add/omaquu" target="_blank" rel="noopener noreferrer" class="orbit-social-btn pos-snapchat orbit-snapchat" data-label="Snapchat" aria-label="Snapchat">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12.003 2c-3.606 0-5.834 2.658-5.834 5.378 0 1.139.388 2.219.789 3.018.172.342.348.636.348.917 0 .195-.125.394-.356.536-.786.48-1.796.884-2.68 1.455-.453.294-.789.703-.789 1.258 0 .61.443 1.054 1.082 1.287.896.326 2.054.436 3.111.492.235.012.392.179.37.409-.077.805-.339 1.341-1.229 1.636-.583.193-.93.582-.93 1.057 0 .807.971 1.306 2.378 1.306.772 0 1.547-.156 2.232-.397.643-.227 1.21-.309 1.478-.309.266 0 .835.082 1.478.309.685.241 1.46.397 2.232.397 1.407 0 2.378-.499 2.378-1.306 0-.475-.347-.864-.93-1.057-.89-.295-1.152-.831-1.229-1.636-.022-.23.135-.397.37-.409 1.057-.056 2.215-.166 3.111-.492.639-.233 1.082-.677 1.082-1.287 0-.555-.336-.964-.789-1.258-.884-.571-1.894-.975-2.68-1.455-.231-.142-.356-.341-.356-.536 0-.281.176-.575.348-.917.401-.799.789-1.879.789-3.018C17.837 4.658 15.609 2 12.003 2z"/>
-          </svg>
-        </a>
-
-        <!-- 9. Ko-fi (Upper-Left) -->
-        <a href="https://ko-fi.com/omaquu" target="_blank" rel="noopener noreferrer" class="orbit-social-btn pos-kofi orbit-kofi" data-label="Ko-fi" aria-label="Ko-fi">
-          <svg viewBox="0 0 24 24" fill="currentColor">
-            <path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.022 5.021s-.363.633-1.018.633c-.655 0-.968-.633-.968-.633l-2.73-3.696c-.459-.622-.293-1.693.428-2.039.721-.347 1.764-.09 2.222.533.458-.623 1.501-.88 2.222-.533.721.346.887 1.417.428 2.039l-2.584 3.696zm7.25-1.956c-.347 1.71-1.802 2.091-3.13 2.128l-.053-5.267s1.867-.058 2.51.62c.643.678.93 1.258.673 2.519z"/>
-          </svg>
-        </a>
-
-      </div>
-
-      <!-- Status indicator -->
-      <div class="status-pill">
-        <span class="status-dot-pulse"></span>
-        <span data-i18n="hero_status">GAME DEV • STREAMER • CREATOR</span>
-      </div>
-
-<h2 class="hero-heading">Omaquu</h2>      <p class="hero-desc" data-i18n="hero_subtitle">
-        Seuraa pelien kehitystä striimeissä tai tule juttelemaan Discordiin.
-      </p>
-
-      <div class="hero-actions">
-        <a href="https://github.com/omaquu" target="_blank" rel="noopener noreferrer" class="hero-btn">
-          <!-- GitHub icon -->
-          <svg fill="currentColor" viewBox="0 0 24 24">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
-          </svg>
-          GitHub
-        </a>
-
-        <a href="https://discord.gg/A2MtYsd" target="_blank" rel="noopener noreferrer" class="hero-btn">
-          <!-- Discord icon -->
-          <svg fill="currentColor" viewBox="0 0 24 24">
-            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.929 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.894.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-          </svg>
-          Discord
-        </a>
-      </div>
 </section></div></main>    <footer class="footer">
       <div class="footer-nav">
         <a href="https://github.com/omaquu" class="footer-nav-link" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
@@ -478,18 +391,13 @@
     // 1. Dual Language Dictionary (FI / EN)
     const i18nData = {
       fi: {
- games:'Pelit', social:'Yhteisö', released:'Julkaistu nyt', pitch:'Ponnista oikealla hetkellä, löydä lentoasento ja vie Suomi maailmancupin voittoon.', play:'Pelaa selaimessa', intro:'Katso studiointro',
+ soon:'Tulossa', games:'Pelit', social:'Yhteisö', released:'Julkaistu nyt', pitch:'Ponnista oikealla hetkellä, löydä lentoasento ja vie Suomi maailmancupin voittoon.', play:'Pelaa selaimessa', intro:'Katso studiointro',
         page_title: "Glory Whole Games — Omaquu",
-        meta_desc: "Glory Whole Games — Kumpukuume, tulevat pelit (Tin & Sand, Mindflower) ja sovellukset (EQCoach, GamerGamma, Aitohinta).",
-        hero_status: "GAME DEV • STREAMER • CREATOR",
+        meta_desc: "Glory Whole Games — Kumpukuume, tulevat pelit (ILMAVEIVI, Mindflower) ja sovellukset (EQCoach, GamerGamma, Aitohinta).",
         hero_subtitle: "Seuraa pelien kehitystä striimeissä tai tule juttelemaan Discordiin.",
-        sec_games_title: "Tulevat pelit",
-        sec_games_count: "Kehitteillä / 02",
-        badge_upcoming: "Tulossa",
-        badge_in_dev: "Kehitteillä",
-        game_tin_desc: "Diorama-tyylinen toisen maailmansodan (WW2) autobattler -strategiapeli. Rakenna miniatyyriarmeijasi, suunnittele taktinen sijoittelu ja hallitse elävää pienoismallitaistelukenttää.",
-        tag_strategy: "Strategia",
-        game_mind_desc: "Diablo-henkinen nopeatempoinen toimintaroolipeli (ARPG) steampunk-maailmassa. Murskaa mekanisoituja hirviöitä, kehitä uniikkeja taitopuita ja kerää legendaarista varustusta.",
+        sec_games_title: "Tulevat pelit", hockey: "Jääkiekko", rpg: "Toimintaroolipeli",
+        ice: "Johda vastahyökkäystä tai rakenna oma pelaajaurasi.",
+        bloom: "Jahtaa mekaanisia hirviöitä ja kehitä sankariasi höyrykoneiden maailmassa.",
         sec_apps_title: "Työkalut",
         sec_apps_count: "Aktiiviset julkaisut",
         app_eq_desc: "Analysoi puheääntäsi reaaliajassa ja säädä mikrofonin taajuuskorjausta selaimessa.",
@@ -508,18 +416,13 @@
         footer_text: "© 2026 Omaquu. Hosted on GitHub Pages."
       },
       en: {
- games:'Games', social:'Community', released:'Out now', pitch:'Time your takeoff, find your flight position and lead Finland to World Cup glory.', play:'Play in browser', intro:'Studio intro',
+ soon:'Coming soon', games:'Games', social:'Community', released:'Out now', pitch:'Time your takeoff, find your flight position and lead Finland to World Cup glory.', play:'Play in browser', intro:'Studio intro',
         page_title: "Glory Whole Games — Omaquu",
-        meta_desc: "Glory Whole Games — Kumpukuume, upcoming games (Tin & Sand, Mindflower) and utilities (EQCoach, GamerGamma, Aitohinta).",
-        hero_status: "GAME DEV • STREAMER • CREATOR",
+        meta_desc: "Glory Whole Games — Kumpukuume, upcoming games (ILMAVEIVI, Mindflower) and utilities (EQCoach, GamerGamma, Aitohinta).",
         hero_subtitle: "Watch the games take shape on stream or join us on Discord.",
-        sec_games_title: "Upcoming Games",
-        sec_games_count: "In development / 02",
-        badge_upcoming: "Upcoming",
-        badge_in_dev: "In Development",
-        game_tin_desc: "A diorama-style World War II autobattler strategy game. Build miniature armies, execute tactical positioning, and command battles on dynamic diorama tables.",
-        tag_strategy: "Strategy",
-        game_mind_desc: "A fast-paced, dark steampunk action RPG inspired by Diablo. Slay mechanized beasts, build intricate skill trees, and hunt legendary loot.",
+        sec_games_title: "Coming soon", hockey: "Ice hockey", rpg: "Action RPG",
+        ice: "Lead the counterattack or build a career on the ice.",
+        bloom: "Hunt mechanical beasts and forge your own hero in a world powered by steam.",
         sec_apps_title: "Tools",
         sec_apps_count: "Active releases",
         app_eq_desc: "Analyze your voice in real time and fine-tune your microphone EQ in the browser.",
@@ -578,11 +481,63 @@ document.querySelectorAll('article.bento-card').forEach(card=>{
 const dialog=document.querySelector('dialog'),film=dialog.querySelector('video');
 document.querySelector('#watch').onclick=()=>{dialog.showModal();film.currentTime=0;film.play().catch(()=>{})};
 document.querySelector('#close').onclick=()=>dialog.close();dialog.onclose=()=>film.pause();
-const photos=['flight','air','ceremony14'];let slide=0;
-function caption(){document.querySelector('#caption').textContent=`0${slide+1} / 03   —   `+(document.documentElement.lang==='fi'?['Kumpukuume','Ilmalento','Palkintojenjako']:['Kumpukuume','In flight','Podium'])[slide]}
-function change(n){slide=(slide+n+photos.length)%photos.length;document.querySelector('.backdrop').src='assets/'+photos[slide]+'.webp';caption()}
-document.querySelector('#prev').onclick=()=>change(-1);document.querySelector('#next').onclick=()=>change(1);caption();
-document.querySelector('.lang-switch').addEventListener('click',caption);
+const $=s=>document.querySelector(s);
+const photos=[...document.querySelectorAll('.backdrop')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let slide=0, playing=!reduce.matches, timer, visible=true;
+function cycle(){
+  clearInterval(timer);
+  if(playing && !document.hidden && !dialog.open && visible) timer=setInterval(()=>change(1),6500);
+  $('#autoplay').textContent=playing?'Ⅱ':'▶';
+  $('#autoplay').setAttribute('aria-label',playing?'Tauko / Pause':'Toista / Play');
+}
+function caption(){
+  const titles=document.documentElement.lang==='fi'?['Kumpukuume','Ilmalento','Palkintojenjako']:['Kumpukuume','In flight','Podium'];
+  $('#caption').textContent=`0${slide+1} / 03   ·   ${titles[slide]}`;
+}
+function change(step){
+  slide=(slide+step+photos.length)%photos.length;
+  photos.forEach((pic,i)=>pic.classList.toggle('on',i===slide));
+  caption();
+}
+$('#autoplay').onclick=()=>{playing=!playing;cycle()};
+$('#prev').onclick=()=>{change(-1);cycle()};
+$('#next').onclick=()=>{change(1);cycle()};
+$('.lang-switch').addEventListener('click',caption);
+$('#watch').addEventListener('click',cycle);
+dialog.addEventListener('close',cycle);
+document.addEventListener('visibilitychange',cycle);
+reduce.addEventListener('change',()=>{playing=!reduce.matches;cycle()});
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;cycle()}).observe($('#games'));
+caption();cycle();
+
+const covers=[...document.querySelectorAll('.cover')];
+let current=0, touch;
+function showGame(index){
+  current=(index+covers.length)%covers.length;
+  covers.forEach((cover,i)=>{
+    cover.classList.toggle('selected',current===i);
+    cover.setAttribute('aria-pressed',String(current===i));
+  });
+  $('#position').textContent=`0${current+1} / 0${covers.length}`;
+  $('#position').setAttribute('aria-label',covers[current].getAttribute('aria-label'));
+}
+covers.forEach((cover,i)=>cover.onclick=()=>showGame(i));
+$('#back').onclick=()=>showGame(current-1);
+$('#forward').onclick=()=>showGame(current+1);
+$('#upcoming').addEventListener('keydown',e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  e.preventDefault();showGame(current+(e.key==='ArrowRight'?1:-1));
+  if(covers.includes(e.target))covers[current].focus({preventScroll:true});
+});
+$('.covers').addEventListener('touchstart',e=>touch=e.touches[0],{passive:true});
+$('.covers').addEventListener('touchend',e=>{
+  if(!touch)return;
+  const dx=e.changedTouches[0].clientX-touch.clientX, dy=e.changedTouches[0].clientY-touch.clientY;
+  if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)){if(e.cancelable)e.preventDefault();showGame(current+(dx<0?1:-1))}
+  touch=null;
+},{passive:false});
+showGame(0);
     // 2. High-Performance 3D Parallax & Glare Engine
     const tiltCards = document.querySelectorAll('[data-tilt]');
 
