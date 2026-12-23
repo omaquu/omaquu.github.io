@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kumpukuume · Vanhan tallennuksen siirto</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0b1b33;
+      color: #eaf4ff;
+      font: 16px/1.5 system-ui, -apple-system, sans-serif;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+    main {
+      max-width: 420px;
+      width: 100%;
+      background: #102748;
+      border: 1px solid #8ec5ff44;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 18px 40px #0006;
+    }
+    h1 { margin: 0 0 8px; font-size: 20px; }
+    p { margin: 0 0 14px; color: #c7def7; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    button, a.btn {
+      appearance: none;
+      border: 1px solid #9ccaff66;
+      border-radius: 8px;
+      background: #1a4073;
+      color: #fff;
+      font: inherit;
+      font-weight: 600;
+      padding: 10px 14px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    button.primary {
+      background: #f5b83d;
+      color: #091c38;
+      border-color: #ffd67a;
+    }
+    button:disabled { opacity: 0.5; cursor: default; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Kumpukuume · Tallennuksen siirto</h1>
+    <p id="status">Tarkistetaan vanhaa tallennusta osoitteesta omaquu.github.io…</p>
+    <div class="actions">
+      <button id="download" class="primary" hidden>Lataa varmuuskopio (.json)</button>
+      <a class="btn" href="https://kumpukuume.omaquu.com/">Avaa Kumpukuume</a>
+    </div>
+  </main>
+  <script>
+    (() => {
+      const TARGET = "https://kumpukuume.omaquu.com";
+      const API = "https://kumpukuume-backend.onrender.com";
+      const status = document.getElementById("status");
+      const downloadBtn = document.getElementById("download");
+
+      function readLegacy() {
+        try {
+          const save =
+            localStorage.getItem("kumpukuume.1") ||
+            localStorage.getItem("kumpukuume.1.bak") ||
+            "";
+          return {
+            save,
+            worldId: localStorage.getItem("kk.world.id:" + API) || "",
+            backup: localStorage.getItem("kk.world.backup17") || "",
+            glow: localStorage.getItem("kk.shop.glow.v1") || "",
+            supportColor: localStorage.getItem("kk.support.color:" + API) || "",
+          };
+        } catch {
+          return { save: "", worldId: "", backup: "", glow: "", supportColor: "" };
+        }
+      }
+
+      const payload = readLegacy();
+
+      if (payload.save) {
+        let info = "";
+        try {
+          const parsed = JSON.parse(payload.save);
+          const name = parsed?.look?.name ? String(parsed.look.name) : "";
+          const count = Array.isArray(parsed?.records) ? parsed.records.length : 0;
+          if (name) info = ` (${name}, ${count} tulosta)`;
+        } catch {}
+        status.textContent =
+          "Vanha tallennus löytyi" + info + ". Siirretään peliin tai lataa tiedostoksi alta.";
+        downloadBtn.hidden = false;
+        downloadBtn.onclick = () => {
+          const url = URL.createObjectURL(
+            new Blob([payload.save], { type: "application/json" }),
+          );
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "kumpukuume-varmuuskopio.json";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        };
+      } else {
+        status.textContent =
+          "Vanhaa tallennusta ei löytynyt tästä selaimesta osoitteen omaquu.github.io alta.";
+      }
+
+      window.addEventListener("message", (ev) => {
+        if (ev.origin !== TARGET || ev.source !== window.opener) return;
+        if (ev.data?.type !== "kk-migrate-request") return;
+        window.opener.postMessage({ type: "kk-migrate-data", ...payload }, TARGET);
+      });
+
+      if (window.opener) {
+        try {
+          window.opener.postMessage({ type: "kk-migrate-ready" }, TARGET);
+        } catch {}
+      }
+    })();
+  </script>
+</body>
+</html>
